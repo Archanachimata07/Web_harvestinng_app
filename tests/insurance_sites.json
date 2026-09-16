@@ -1,0 +1,83 @@
+{
+  "description": "Insurance / public-coverage sites for smoke, crawl, and site-adapter testing",
+  "sites": [
+    {
+      "id": "insurekidsnow",
+      "name": "InsureKidsNow.gov",
+      "url": "https://www.insurekidsnow.gov/",
+      "dentist_url": "https://www.insurekidsnow.gov/find-a-dentist",
+      "kind": "chip_medicaid_dental_locator",
+      "notes": "Federal CHIP/Medicaid outreach; Find-a-Dentist uses Playwright form + AJAX adapter.",
+      "recommended_engine": "playwright",
+      "supports_dentist_search": true,
+      "site_adapter": "insurekidsnow_dentist",
+      "adapter_url": "https://www.insurekidsnow.gov/find-a-dentist",
+      "page_only_default": true
+    },
+    {
+      "id": "medicare_care_compare",
+      "name": "Medicare Care Compare · Hospitals",
+      "url": "https://www.medicare.gov/care-compare/",
+      "kind": "provider_finder",
+      "notes": "Hospital search via CMS Provider Data Catalog API (site adapter medicare_hospitals).",
+      "recommended_engine": "auto",
+      "supports_dentist_search": false,
+      "site_adapter": "medicare_hospitals",
+      "adapter_url": "https://www.medicare.gov/care-compare/",
+      "adapter_example_params": {
+        "medicare_state": "CA",
+        "medicare_city": "Los Angeles",
+        "medicare_limit": "25"
+      },
+      "page_only_default": true
+    },
+    {
+      "id": "nppes_registry",
+      "name": "CMS NPPES NPI Registry",
+      "url": "https://npiregistry.cms.hhs.gov/",
+      "kind": "provider_registry",
+      "notes": "National provider enumeration search via public NPPES JSON API (site adapter nppes_providers).",
+      "recommended_engine": "auto",
+      "supports_dentist_search": false,
+      "site_adapter": "nppes_providers",
+      "adapter_url": "https://npiregistry.cms.hhs.gov/",
+      "adapter_example_params": {
+        "nppes_state": "CA",
+        "nppes_city": "Los Angeles",
+        "nppes_taxonomy": "Dentist",
+        "nppes_limit": "25"
+      },
+      "page_only_default": true
+    },
+    {
+      "id": "healthcare_gov",
+      "name": "HealthCare.gov",
+      "url": "https://www.healthcare.gov/",
+      "kind": "aca_marketplace",
+      "notes": "Federal ACA marketplace; use page-only or limited sitemap; heavy JS. No site adapter yet.",
+      "recommended_engine": "playwright",
+      "supports_dentist_search": false,
+      "page_only_default": true
+    },
+    {
+      "id": "medicaid_gov",
+      "name": "Medicaid.gov",
+      "url": "https://www.medicaid.gov/",
+      "kind": "medicaid_program",
+      "notes": "Federal Medicaid program site; good for structured page extract + sitemap samples.",
+      "recommended_engine": "auto",
+      "supports_dentist_search": false,
+      "page_only_default": false
+    },
+    {
+      "id": "covered_california",
+      "name": "Covered California",
+      "url": "https://www.coveredca.com/",
+      "kind": "state_marketplace",
+      "notes": "State-based marketplace (CA); comparable consumer insurance UX. No site adapter yet.",
+      "recommended_engine": "playwright",
+      "supports_dentist_search": false,
+      "page_only_default": true
+    }
+  ]
+}

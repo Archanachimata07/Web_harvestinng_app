@@ -1,0 +1,5 @@
+# Batch URL list
+# python main.py auto urls.txt --batch --structured --csv --rpm 6
+
+https://example.com
+https://merchants.doordash.com/

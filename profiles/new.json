@@ -1,0 +1,20 @@
+{
+  "name": "new",
+  "description": "Links only",
+  "fields": [
+    {
+      "key": "links",
+      "type": "list",
+      "sources": [
+        {
+          "kind": "css",
+          "selector": "a[href]",
+          "attr": "href",
+          "many": true,
+          "limit": 50,
+          "absolutize": true
+        }
+      ]
+    }
+  ]
+}

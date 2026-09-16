@@ -1,0 +1,19 @@
+{
+  "active": "v1_default_copy",
+  "versions": [
+    {
+      "id": "v1_default",
+      "name": "Default crawl agent",
+      "file": "versions/v1_default.md",
+      "created": "2026-08-07T06:55:15Z",
+      "notes": "Shipped default template"
+    },
+    {
+      "id": "v1_default_copy",
+      "name": "v1_default_copy",
+      "file": "versions/v1_default_copy.md",
+      "created": "2026-08-07T07:06:37Z",
+      "notes": ""
+    }
+  ]
+}

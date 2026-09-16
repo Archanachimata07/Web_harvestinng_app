@@ -1,0 +1,44 @@
+{\rtf1\ansi\ansicpg1252\deff0\deflang1033
+{\fonttbl{\f0\fswiss\fcharset0 Calibri;}{\f1\fmodern\fcharset0 Consolas;}}
+{\colortbl;\red0\green0\blue0;\red60\green60\blue60;}
+\viewkind4\uc1\pard\sa200\sl276\slmult1\f0\fs32\b Pagination Feature \endash  Documentation\b0\fs22\par
+\pard\sa200\sl276\slmult1\fs20\i Web Harvesting App \endash  Cloudflare Web Scraping Tool\i0\fs22\par
+\par
+
+\pard\sa120\sl276\slmult1\f0\fs26\b 1. What It Solves\b0\fs22\par
+\pard\sa200\sl276\slmult1\fs22
+Sitemaps list only the pages a site chooses to publish, and the existing in-site link crawler follows links breadth-first. Neither reliably walks a paginated listing (page 1, then page 2, then page 3, and so on), because "next page" links are often buried among many other links or missing from the sitemap entirely. This feature adds dedicated pagination detection and following, on top of the existing sitemap and link-crawl support.\par
+
+\pard\sa120\sl276\slmult1\fs26\b 2. How Detection Works\b0\fs22\par
+\pard\sa100\sl276\slmult1\fs22
+Implemented in {\f1 find_next_page_url()} in {\f1 shared/pagination.py}. For each scraped page, it checks the following in order and stops at the first match:\par
+\pard\li360\sa80\sl276\slmult1\fs22
+1.\tab Custom selector \endash  if one is supplied, use it directly.\par
+2.\tab {\f1 rel="next"} \endash  {\f1 <link rel="next">} or {\f1 <a rel="next">}.\par
+3.\tab Next-like text \endash  anchor text / aria-label / title matching "Next", "Next page", raquo/rsaquo arrows, "Older posts", etc.\par
+4.\tab Numbered pager \endash  finds the "current page" marker (class current/active, or aria-current="page") inside a pagination container and returns the link for current + 1.\par
+5.\tab Query or path bump \endash  if the page has a pagination widget but no resolvable link (for example a JS-only "Next" button), rewrites {\f1 ?page=2} to {\f1 ?page=3}, or {\f1 /page/2/} to {\f1 /page/3/}, on the current URL.\par
+\pard\sa200\sl276\slmult1\fs22
+Safety: step 5 only fires when a pagination widget is actually present on the page. If nothing matches, the function returns nothing and stops \endash  it will not loop on an unrelated {\f1 ?page=} query parameter, and it stops automatically once the last page is reached.\par
+
+\pard\sa120\sl276\slmult1\fs26\b 3. How to Use\b0\fs22\par
+\pard\sa100\sl276\slmult1\fs22\b Command line ({\f1 main.py}) \endash  pagination is ON by default:\b0\par
+\pard\li360\sa80\sl276\slmult1\f1\fs20
+python main.py playwright https://example.com/blog --max-pages 10\par
+python main.py playwright https://example.com/blog --no-paginate\par
+python main.py playwright https://example.com/blog --pagination-selector "a.next-btn"\par
+\pard\sa100\sl276\slmult1\f0\fs22
+\bullet\tab {\f1 --paginate} / {\f1 --no-paginate} \endash  toggle the feature (default: on)\par
+\bullet\tab {\f1 --max-pages} \endash  cap on next-page hops per listing chain (default: 20)\par
+\bullet\tab {\f1 --pagination-selector} \endash  override auto-detection with your own CSS selector\par
+\pard\sa100\sl276\slmult1\fs22\b Streamlit app ({\f1 app.py}):\b0  sidebar, under "Site crawl" \endash  checkbox "Follow pagination (Next page links)", number input "Max pages per listing", and an expander for a custom "next page" CSS selector.\par
+\pard\sa200\sl276\slmult1\fs22
+Note: pagination hops do not count against crawl depth / link-hop depth \endash  a paginated listing is treated as a continuation of the same page, not a new hop. The overall run is still bounded by {\f1 --max-urls} ("Max pages to scrape").\par
+
+\pard\sa120\sl276\slmult1\fs26\b 4. Files Changed\b0\fs22\par
+\pard\sa80\sl276\slmult1\fs22
+\bullet\tab {\f1 shared/pagination.py} \endash  New file. Contains {\f1 find_next_page_url()} and all detection logic described above.\par
+\bullet\tab {\f1 main.py} \endash  Added {\f1 --paginate}, {\f1 --max-pages}, {\f1 --pagination-selector} CLI arguments; wired into the crawl loop (next page is queued at the same depth, at the front of the queue).\par
+\bullet\tab {\f1 app.py} \endash  Added sidebar controls (checkbox, max-pages input, selector expander); values packed into the run config; wired into the Streamlit crawl loop's job queue via a new {\f1 front=True} option on {\f1 _enqueue()}.\par
+\bullet\tab {\f1 shared/ui_help.py} \endash  Added tooltip/help text for the {\f1 paginate}, {\f1 max_pages}, and {\f1 pagination_selector} settings.\par
+}

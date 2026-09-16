@@ -1,0 +1,84 @@
+{
+  "name": "doordash",
+  "description": "DoorDash merchant pages — metadata driven",
+  "extends": "generic",
+  "fields": [
+    {
+      "key": "title",
+      "type": "text",
+      "sources": [
+        { "kind": "css", "selector": "title", "attr": "text" },
+        { "kind": "meta", "name": "og:title" }
+      ]
+    },
+    {
+      "key": "meta_description",
+      "type": "text",
+      "sources": [
+        { "kind": "meta", "name": "description" },
+        { "kind": "meta", "name": "og:description" }
+      ]
+    },
+    {
+      "key": "h1",
+      "type": "text",
+      "sources": [
+        { "kind": "css", "selector": "h1", "attr": "text" }
+      ]
+    },
+    {
+      "key": "headline",
+      "type": "text",
+      "sources": [
+        { "kind": "css", "selector": "h1", "attr": "text" }
+      ]
+    },
+    {
+      "key": "business_types",
+      "type": "list",
+      "sources": [
+        {
+          "kind": "css",
+          "selector": "select option",
+          "attr": "text",
+          "many": true,
+          "limit": 30
+        }
+      ]
+    },
+    {
+      "key": "stats",
+      "type": "list",
+      "sources": [
+        {
+          "kind": "regex_page",
+          "pattern": "(\\+?\\d+%[^\\n]{0,60})",
+          "many": true
+        }
+      ]
+    },
+    {
+      "key": "ctas",
+      "type": "list",
+      "sources": [
+        { "kind": "css", "selector": "a, button", "attr": "text", "many": true, "limit": 20 }
+      ]
+    },
+    {
+      "key": "provider_name",
+      "type": "text",
+      "sources": [
+        { "kind": "const", "value": "DoorDash" },
+        { "kind": "meta", "name": "og:site_name" }
+      ]
+    },
+    {
+      "key": "encoded_tags",
+      "type": "tags",
+      "sources": [
+        { "kind": "meta", "name": "keywords", "split": "," },
+        { "kind": "css", "selector": "[data-tag]", "attr": "data-tag", "many": true }
+      ]
+    }
+  ]
+}

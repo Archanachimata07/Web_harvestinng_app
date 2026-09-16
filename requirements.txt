@@ -1,0 +1,24 @@
+# Core (all engines)
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+pandas>=2.0.0
+
+# UI
+streamlit>=1.28.0
+
+# Engine: cloudscraper
+cloudscraper>=1.2.71
+
+# Engine: playwright (also run: playwright install chromium)
+playwright>=1.40.0
+
+# Presentation builder (optional)
+python-pptx>=0.6.21
+Pillow>=10.0.0
+
+# Tests
+pytest>=7.4.0
+
+# Engine: flaresolverr uses requests only; start service via docker compose

@@ -1,0 +1,160 @@
+{
+  "name": "generic",
+  "description": "Default metadata-driven profile for any page",
+  "fields": [
+    {
+      "key": "title",
+      "type": "text",
+      "sources": [
+        {
+          "kind": "css",
+          "selector": "title",
+          "attr": "text"
+        },
+        {
+          "kind": "meta",
+          "name": "og:title"
+        }
+      ]
+    },
+    {
+      "key": "meta_description",
+      "type": "text",
+      "sources": [
+        {
+          "kind": "meta",
+          "name": "description"
+        },
+        {
+          "kind": "meta",
+          "name": "og:description"
+        }
+      ]
+    },
+    {
+      "key": "h1",
+      "type": "text",
+      "sources": [
+        {
+          "kind": "css",
+          "selector": "h1",
+          "attr": "text"
+        }
+      ]
+    },
+    {
+      "key": "headings_h1",
+      "type": "list",
+      "sources": [
+        {
+          "kind": "css",
+          "selector": "h1",
+          "attr": "text",
+          "many": true,
+          "limit": 50
+        }
+      ]
+    },
+    {
+      "key": "headings_h2",
+      "type": "list",
+      "sources": [
+        {
+          "kind": "css",
+          "selector": "h2",
+          "attr": "text",
+          "many": true,
+          "limit": 50
+        }
+      ]
+    },
+    {
+      "key": "encoded_tags",
+      "type": "tags",
+      "sources": [
+        {
+          "kind": "meta",
+          "name": "keywords",
+          "split": ","
+        },
+        {
+          "kind": "css",
+          "selector": "[data-tag]",
+          "attr": "data-tag",
+          "many": true,
+          "limit": 50
+        },
+        {
+          "kind": "css",
+          "selector": "[data-category]",
+          "attr": "data-category",
+          "many": true,
+          "limit": 50
+        },
+        {
+          "kind": "css",
+          "selector": "a[rel='tag']",
+          "attr": "text",
+          "many": true,
+          "limit": 50
+        }
+      ]
+    },
+    {
+      "key": "provider_name",
+      "type": "text",
+      "sources": [
+        {
+          "kind": "jsonld",
+          "type": "Organization",
+          "path": "name"
+        },
+        {
+          "kind": "jsonld",
+          "type": "LocalBusiness",
+          "path": "name"
+        },
+        {
+          "kind": "meta",
+          "name": "og:site_name"
+        },
+        {
+          "kind": "css",
+          "selector": "[itemprop='name']",
+          "attr": "text"
+        },
+        {
+          "kind": "css",
+          "selector": ".provider-name, .company-name, .brand-name",
+          "attr": "text"
+        }
+      ]
+    },
+    {
+      "key": "ctas",
+      "type": "list",
+      "sources": [
+        {
+          "kind": "css",
+          "selector": "a, button",
+          "attr": "text",
+          "many": true,
+          "limit": 50
+        }
+      ]
+    },
+    {
+      "key": "links",
+      "type": "list",
+      "sources": [
+        {
+          "kind": "css",
+          "selector": "a[href]",
+          "attr": "href",
+          "many": true,
+          "limit": 50
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "custom_example",
+  "description": "Example profile — edit selectors for YOUR site (providers, tags, codes, etc.)",
+  "fields": [
+    {
+      "key": "title",
+      "type": "text",
+      "sources": [
+        { "kind": "css", "selector": "title", "attr": "text" },
+        { "kind": "meta", "name": "og:title" }
+      ]
+    },
+    {
+      "key": "provider_name",
+      "type": "text",
+      "sources": [
+        { "kind": "jsonld", "type": "Organization", "path": "name" },
+        { "kind": "css", "selector": "h1.provider, .provider-name, .company-name", "attr": "text" },
+        { "kind": "meta", "name": "og:site_name" }
+      ]
+    },
+    {
+      "key": "encoded_tags",
+      "type": "tags",
+      "sources": [
+        { "kind": "css", "selector": "[data-code]", "attr": "data-code", "many": true, "limit": 100 },
+        { "kind": "css", "selector": "[data-tag]", "attr": "data-tag", "many": true, "limit": 100 },
+        { "kind": "meta", "name": "keywords", "split": "," },
+        { "kind": "css", "selector": ".tag, .badge, .chip", "attr": "text", "many": true, "limit": 50 }
+      ]
+    },
+    {
+      "key": "category",
+      "type": "text",
+      "sources": [
+        { "kind": "css", "selector": "[data-category]", "attr": "data-category" },
+        { "kind": "css", "selector": ".breadcrumb li:last-child, nav.breadcrumb a:last-child", "attr": "text" }
+      ]
+    },
+    {
+      "key": "phone",
+      "type": "text",
+      "sources": [
+        { "kind": "css", "selector": "a[href^='tel:']", "attr": "href", "regex": "tel:(.+)" },
+        { "kind": "jsonld", "type": "Organization", "path": "telephone" }
+      ]
+    },
+    {
+      "key": "website",
+      "type": "text",
+      "sources": [
+        { "kind": "jsonld", "type": "Organization", "path": "url" },
+        { "kind": "meta", "name": "og:url" }
+      ]
+    }
+  ]
+}
